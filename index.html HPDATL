@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Ayah Arul ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ffb6c9;
+  --gold: #ffda91;
+  --maroon: #681e43;
+  --dark: #210e20;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: var(--dark);
+  color: white;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%,
+    #813c62 0%, #421d3a 45%, #160d20 100%);
+}
+
+.hero::before {
+  content: "♥";
+  position: absolute;
+  font-size: 330px;
+  color: #ffffff08;
+  animation: heartbeat 3s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.12); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 10vw, 85px);
+  line-height: 1.05;
+  color: var(--gold);
+  text-shadow: 0 0 25px #ff9fba;
+  margin: 25px 0;
+  z-index: 1;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 40px #ffd1df; }
+}
+
+.hero h2 {
+  font-size: clamp(27px, 7vw, 43px);
+  z-index: 1;
+}
+
+.hero p {
+  max-width: 500px;
+  margin-top: 20px;
+  line-height: 1.8;
+  color: #ffe4ed;
+  z-index: 1;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 20px;
+  z-index: 1;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  margin: 9px 5px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  background: linear-gradient(45deg,#d88ca7,#ffe0a3);
+  color: #441b31;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #ffb6c9;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+}
+
+.section {
+  padding: 75px 20px;
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: clamp(27px, 6vw, 38px);
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #e7b8c9;
+  line-height: 1.8;
+}
+
+.panel {
+  background: linear-gradient(145deg,#562746,#29172e);
+  border: 1px solid #dca3b9;
+  border-radius: 22px;
+  padding: 30px 22px;
+  margin-top: 25px;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.letter {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter p {
+  line-height: 2;
+  color: #ffe8ef;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 30px auto 15px;
+  border: 3px solid var(--gold);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #30182d;
+  box-shadow: 0 0 35px #ed9db833;
+}
+
+.slide {
+  display: none;
+  position: relative;
+  min-height: 330px;
+  aspect-ratio: 4/3;
+}
+
+.slide.active {
+  display: block;
+  animation: appear .6s;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(135deg,#743d61,#29172e);
+  color: #ffe2a1;
+  font-size: 70px;
+}
+
+.fallback small {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(transparent,#170c19e8);
+  color: white;
+  font-size: 16px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 15px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #93677e;
+  border-radius: 50%;
+  border: none;
+}
+
+.dot.active {
+  background: var(--gold);
+  transform: scale(1.4);
+}
+
+.wishes {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.wish {
+  background: #542b48;
+  padding: 20px 10px;
+  border-radius: 15px;
+  border: 1px solid #bd829d;
+}
+
+.wish span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.wish p {
+  font-size: 14px;
+  color: #ffe4ed;
+}
+
+.music-control {
+  position: fixed;
+  right: 15px;
+  bottom: 18px;
+  z-index: 20;
+  border-radius: 30px;
+  padding: 12px 17px;
+  background: #ffe0a3;
+  color: #451c35;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 3px 15px #0007;
+}
+
+#effects {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(800deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  color: var(--gold);
+  line-height: 2;
+  background: #170c19;
+}
+
+@media(max-width:500px) {
+  .wishes { grid-template-columns: 1fr 1fr; }
+  .slide { min-height: 250px; }
+  .panel { padding: 23px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="effects"></div>
+
+<audio id="birthdayMusic" loop preload="none">
+  <source src="musik/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicButton"
+onclick="toggleMusic()">
+🎵 Putar Musik
+</button>
+
+<!-- HALAMAN PEMBUKA -->
+
+<section class="hero">
+
+<div class="eyebrow">
+A BEAUTIFUL DAY FOR OUR FAMILY
+</div>
+
+<h1>HAPPY<br>BIRTHDAY</h1>
+
+<h2 class="gold">AYAH ARUL ❤️</h2>
+
+<div class="cake">🎂</div>
+
+<p>
+Hari ini adalah hari yang sangat istimewa.
+Mari rayakan hari kelahiran seseorang
+yang sangat berarti bagi keluarga!
+</p>
+
+<div style="margin-top:20px">
+<button class="btn" onclick="startParty()">
+🎉 RAYAKAN SEKARANG
+</button>
+
+<button class="btn btn-outline"
+onclick="showLetter()">
+💌 BUKA SURAT
+</button>
+</div>
+
+</section>
+
+<!-- GALERI FOTO -->
+
+<section class="section" id="gallery">
+
+<h2>📸 OUR BEAUTIFUL MEMORIES</h2>
+
+<p class="subtitle">
+Setiap foto menyimpan cerita dan kenangan
+indah bersama keluarga.
+</p>
+
+<div class="slideshow">
+
+  <div class="slide active">
+    <div class="fallback">
+      ❤️
+      <small>Foto Ayah 1</small>
+    </div>
+    <img src="foto/ayah1.jpg"
+    alt="Foto Ayah 1"
+    onerror="this.style.display='none'">
+    <div class="slide-caption">Ayah Tercinta ❤️</div>
+  </div>
+
+  <div class="slide">
+    <div class="fallback">
+      👨‍👩‍👧‍👦
+      <small>Foto keluarga 1</small>
+    </div>
+    <img src="foto/keluarga1.jpg"
+    alt="Foto keluarga 1"
+    onerror="this.style.display='none'">
+    <div class="slide-caption">Kenangan Keluarga</div>
+  </div>
+
+  <div class="slide">
+    <div class="fallback">
+      🌹
+      <small>Foto Ayah 2</small>
+    </div>
+    <img src="foto/ayah2.jpg"
+    alt="Foto Ayah 2"
+    onerror="this.style.display='none'">
+    <div class="slide-caption">Momen Istimewa</div>
+  </div>
+
+  <div class="slide">
+    <div class="fallback">
+      💕
+      <small>Foto keluarga 2</small>
+    </div>
+    <img src="foto/keluarga2.jpg"
+    alt="Foto keluarga 2"
+    onerror="this.style.display='none'">
+    <div class="slide-caption">Our Happy Family</div>
+  </div>
+
+</div>
+
+<div class="dots" id="dots"></div>
+
+<button class="btn btn-outline" onclick="changeSlide(-1)">
+❮ Sebelumnya
+</button>
+
+<button class="btn" onclick="changeSlide(1)">
+Selanjutnya ❯
+</button>
+
+</section>
+
+<!-- SURAT UCAPAN -->
+
+<section class="section">
+
+<h2>💌 A SPECIAL LETTER</h2>
+
+<p class="subtitle">
+Ada pesan istimewa untuk Ayah Arul.
+</p>
+
+<button class="btn" onclick="showLetter()">
+BUKA UCAPAN ❤️
+</button>
+
+<div class="panel letter" id="letter">
+
+<h2>Untuk Ayah Tercinta</h2>
+
+<p>
+Selamat ulang tahun, Ayah Arul! 🎉❤️
+
+<br><br>
+
+Hari ini adalah hari yang penuh kebahagiaan,
+karena seseorang yang luar biasa sedang
+merayakan hari istimewanya.
+
+<br><br>
+
+Terima kasih Ayah atas semua kasih sayang,
+perjuangan, pengorbanan, dan kebahagiaan
+yang selalu diberikan untuk keluarga.
+
+<br><br>
+
+Semoga di usia yang baru ini Ayah selalu
+diberikan kesehatan, umur panjang,
+rezeki yang melimpah, kesuksesan,
+dan kebahagiaan yang tidak ada habisnya.
+
+<br><br>
+
+Jangan pernah berhenti tersenyum, Ayah!
+Semoga setiap impian bisa menjadi kenyataan
+dan setiap langkah selalu dipenuhi
+keberkahan.
+
+<br><br>
+
+<strong class="gold">
+SELAMAT ULANG TAHUN AYAH ARUL!
+</strong>
+
+<br><br>
+
+Kami bangga memiliki Ayah.
+Kami sayang Ayah! ❤️
+
+<br><br>
+
+<strong class="gold">WITH LOVE, YOUR FAMILY</strong>
+</p>
+
+</div>
+
+</section>
+
+<!-- DOA DAN HARAPAN -->
+
+<section class="section">
+
+<h2>🌟 OUR WISHES FOR YOU</h2>
+
+<p class="subtitle">
+Doa terbaik dari keluarga untuk Ayah.
+</p>
+
+<div class="wishes">
+
+<div class="wish">
+<span>❤️</span>
+<p>Selalu sehat dan bahagia</p>
+</div>
+
+<div class="wish">
+<span>🙏</span>
+<p>Umur panjang dan berkah</p>
+</div>
+
+<div class="wish">
+<span>💰</span>
+<p>Rezeki semakin melimpah</p>
+</div>
+
+<div class="wish">
+<span>🌟</span>
+<p>Semua impian tercapai</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- KEJUTAN -->
+
+<section class="section">
+
+<h2>🎆 LET'S CELEBRATE!</h2>
+
+<div class="panel">
+
+<div class="cake">🎂</div>
+
+<p>
+Hari ini adalah hari Ayah!
+Saatnya kita rayakan dengan penuh
+kebahagiaan dan cinta.
+</p>
+
+<br>
+
+<button class="btn" onclick="startParty()">
+🎊 PARTY TIME!
+</button>
+
+<h2 class="gold" style="margin-top:25px">
+HAPPY BIRTHDAY AYAH ARUL!
+</h2>
+
+</div>
+
+</section>
+
+<footer>
+
+❤️ Dibuat dengan penuh cinta ❤️
+
+<br>
+
+Special Birthday Website
+
+<br>
+
+For Ayah Arul
+
+<br>
+
+2026
+
+</footer>
+
+<script>
+
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+
+let currentSlide = 0;
+let slideTimer;
+
+function makeDots() {
+  slides.forEach((slide,index) => {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.setAttribute("aria-label","Foto "+(index+1));
+    dot.onclick = () => showSlide(index);
+    dotsContainer.appendChild(dot);
+  });
+}
+
+function showSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i) => {
+    slide.classList.toggle("active",i === currentSlide);
+  });
+
+  document.querySelectorAll(".dot").forEach((dot,i) => {
+    dot.classList.toggle("active",i === currentSlide);
+  });
+}
+
+function changeSlide(direction) {
+  showSlide(currentSlide + direction);
+}
+
+function autoSlide() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => {
+    showSlide(currentSlide + 1);
+  },4000);
+}
+
+makeDots();
+showSlide(0);
+autoSlide();
+
+// SURAT
+
+function showLetter() {
+  const letter = document.getElementById("letter");
+  letter.classList.add("show");
+  letter.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+// MUSIK
+
+const music = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = "⏸ Jeda Musik";
+    } catch(error) {
+      alert("Musik belum bisa diputar. Periksa file birthday.mp3.");
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "🎵 Putar Musik";
+  }
+}
+
+music.addEventListener("ended",() => {
+  musicButton.textContent = "🎵 Putar Musik";
+});
+
+// CONFETTI
+
+function startParty() {
+  const effects = document.getElementById("effects");
+
+  const colors = [
+    "#ffb6c9",
+    "#ffda91",
+    "#ffffff",
+    "#ff69b4",
+    "#b8e8ff",
+    "#c8a2ff"
+  ];
+
+  for(let i=0;i<180;i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.style.left = Math.random()*100+"vw";
+    piece.style.background =
+      colors[Math.floor(Math.random()*colors.length)];
+
+    piece.style.animationDuration =
+      (2+Math.random()*4)+"s";
+
+    piece.style.animationDelay =
+      Math.random()*1.5+"s";
+
+    effects.appendChild(piece);
+
+    setTimeout(() => piece.remove(),7000);
+  }
+
+  // Kembang api simbolis
+
+  for(let j=0;j<12;j++) {
+    setTimeout(() => {
+      const x = 5+Math.random()*90;
+      const y = 10+Math.random()*65;
+
+      for(let k=0;k<12;k++) {
+        const spark = document.createElement("div");
+
+        spark.textContent = "✦";
+        spark.style.position = "absolute";
+        spark.style.left = x+"vw";
+        spark.style.top = y+"vh";
+        spark.style.color =
+          colors[Math.floor(Math.random()*colors.length)];
+        spark.style.fontSize = "25px";
+
+        effects.appendChild(spark);
+
+        setTimeout(() => spark.remove(),1200);
+      }
+    },j*250);
+  }
+
+}
+
+</script>
+
+</body>
+</html>
